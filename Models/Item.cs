@@ -10,13 +10,13 @@ namespace WishlistLab2.Models
         public string? ImageUrl { get; set; }
         
         public int CategoryId { get; set; }
-        public virtual Category Category { get; set; }
+        public virtual Category? Category { get; set; }
 
         public int? StoreId { get; set; }
         public virtual Store? Store { get; set; }
 
         public int PriorityId { get; set; }
-        public virtual Priority Priority { get; set; }
+        public virtual Priority? Priority { get; set; }
 
         public virtual ICollection<CollectionItem> CollectionItems { get; set; } = new List<CollectionItem>();
     }

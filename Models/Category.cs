@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace WishlistLab2.Models
 {
@@ -10,6 +11,7 @@ namespace WishlistLab2.Models
         [Display(Name = "Категорія")]
         public string Name { get; set; }
         
+        [JsonIgnore]
         public virtual ICollection<Item> Items { get; set; } = new List<Item>();
     }
 }
