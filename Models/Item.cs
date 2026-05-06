@@ -1,9 +1,13 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace WishlistLab2.Models
 {
     public class Item
     {
         public int Id { get; set; }
         public string Title { get; set; }
+        
+        [Range(0.0, double.MaxValue, ErrorMessage = "Ціна не може бути від'ємною.")]
         public decimal Price { get; set; }
         public bool IsPurchased { get; set; }
         public DateTime? PurchaseDate { get; set; }

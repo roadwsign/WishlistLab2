@@ -22,7 +22,7 @@
         <h3>Додати бажане</h3>
         <form action="javascript:void(0);" method="POST" onsubmit="addItem()">
             <input type="text" id="add-title" placeholder="Назва товару" required>
-            <input type="number" id="add-price" placeholder="Ціна" step="any" required>
+            <input type="number" id="add-price" placeholder="Ціна" step="any" min="0" required>
             <label><input type="checkbox" id="add-is-purchased"> Куплено</label>
             <input type="date" id="add-purchase-date" placeholder="Дата покупки">
             <input type="url" id="add-image-url" placeholder="URL зображення">
@@ -43,7 +43,7 @@
             <form action="javascript:void(0);" onsubmit="updateItem()">
                 <input type="hidden" id="edit-id">
                 <input type="text" id="edit-title" placeholder="Назва товару" required>
-                <input type="number" id="edit-price" placeholder="Ціна" step="any" required>
+                <input type="number" id="edit-price" placeholder="Ціна" step="any" min="0" required>
                 <label><input type="checkbox" id="edit-is-purchased"> Куплено</label>
                 <input type="date" id="edit-purchase-date" placeholder="Дата покупки">
                 <input type="url" id="edit-image-url" placeholder="URL зображення">
