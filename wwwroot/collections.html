@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wishlist - Колекції</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <a href="index.html">Головна</a>
+        <a href="items.html">Бажане</a>
+        <a href="collections.html">Колекції</a>
+        <a href="categories.html">Категорії</a>
+        <a href="priorities.html">Пріоритети</a>
+        <a href="stores.html">Магазини</a>
+    </div>
+
+    <div class="container">
+        <h1>Керування колекціями</h1>
+        <h3>Додати колекцію</h3>
+        <form action="javascript:void(0);" method="POST" onsubmit="addCollection()">
+            <input type="text" id="add-name" placeholder="Назва колекції" required>
+            <input type="date" id="add-date" placeholder="Дата події (необов'язково)">
+            <input type="submit" value="Додати">
+        </form>
+
+        <div id="editCollection" style="display:none;">
+            <h3>Редагувати</h3>
+            <form action="javascript:void(0);" onsubmit="updateCollection()">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="edit-name" placeholder="Назва колекції" required>
+                <input type="date" id="edit-date" placeholder="Дата події (необов'язково)">
+                <input type="submit" value="Зберегти">
+                <button type="button" onclick="closeInput()">Скасувати</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Назва</th>
+                    <th>Дата події</th>
+                    <th>Бажане</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody id="collections"></tbody>
+        </table>
+    </div>
+
+    <script src="js/collections.js"></script>
+    <script>getCollections();</script>
+</body>
+
+</html>

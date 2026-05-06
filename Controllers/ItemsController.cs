@@ -23,6 +23,8 @@ namespace WishlistLab2.Controllers
                 .Include(i => i.Category)
                 .Include(i => i.Priority)
                 .Include(i => i.Store)
+                .Include(i => i.CollectionItems)
+                .ThenInclude(ci => ci.Collection)
                 .ToListAsync();
         }
 
@@ -34,6 +36,8 @@ namespace WishlistLab2.Controllers
                 .Include(i => i.Category)
                 .Include(i => i.Priority)
                 .Include(i => i.Store)
+                .Include(i => i.CollectionItems)
+                .ThenInclude(ci => ci.Collection)
                 .FirstOrDefaultAsync(i => i.Id == id);
 
             if (item == null) return NotFound();

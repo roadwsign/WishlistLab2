@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wishlist - Категорії</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <a href="index.html">Головна</a>
+        <a href="items.html">Бажане</a>
+        <a href="collections.html">Колекції</a>
+        <a href="categories.html">Категорії</a>
+        <a href="priorities.html">Пріоритети</a>
+        <a href="stores.html">Магазини</a>
+    </div>
+
+    <div class="container">
+        <h1>Керування категоріями</h1>
+        <h3>Додати категорію</h3>
+        <form action="javascript:void(0);" method="POST" onsubmit="addCategory()">
+            <input type="text" id="add-name" placeholder="Назва категорії" required>
+            <input type="submit" value="Додати">
+        </form>
+
+        <div id="editCategory" style="display:none;">
+            <h3>Редагувати</h3>
+            <form action="javascript:void(0);" onsubmit="updateCategory()">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="edit-name" required>
+                <input type="submit" value="Зберегти">
+                <button onclick="closeInput()">Скасувати</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Назва</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody id="categories"></tbody>
+        </table>
+    </div>
+
+    <script src="js/categories.js"></script>
+    <script>getCategories();</script>
+</body>
+
+</html>

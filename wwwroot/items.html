@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Wishlist - Бажане</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <a href="index.html">Головна</a>
+        <a href="items.html">Бажане</a>
+        <a href="collections.html">Колекції</a>
+        <a href="categories.html">Категорії</a>
+        <a href="priorities.html">Пріоритети</a>
+        <a href="stores.html">Магазини</a>
+    </div>
+
+    <div class="container">
+        <h1>Керування бажаним</h1>
+        <h3>Додати бажане</h3>
+        <form action="javascript:void(0);" method="POST" onsubmit="addItem()">
+            <input type="text" id="add-title" placeholder="Назва товару" required>
+            <input type="number" id="add-price" placeholder="Ціна" step="any" required>
+            <label><input type="checkbox" id="add-is-purchased"> Куплено</label>
+            <input type="date" id="add-purchase-date" placeholder="Дата покупки">
+            <input type="url" id="add-image-url" placeholder="URL зображення">
+            <select id="add-category" required>
+                <option value="">Оберіть категорію</option>
+            </select>
+            <select id="add-store">
+                <option value="">Оберіть магазин (необов'язково)</option>
+            </select>
+            <select id="add-priority" required>
+                <option value="">Оберіть пріоритет</option>
+            </select>
+            <input type="submit" value="Додати">
+        </form>
+
+        <div id="editItem" style="display:none;">
+            <h3>Редагувати</h3>
+            <form action="javascript:void(0);" onsubmit="updateItem()">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="edit-title" placeholder="Назва товару" required>
+                <input type="number" id="edit-price" placeholder="Ціна" step="any" required>
+                <label><input type="checkbox" id="edit-is-purchased"> Куплено</label>
+                <input type="date" id="edit-purchase-date" placeholder="Дата покупки">
+                <input type="url" id="edit-image-url" placeholder="URL зображення">
+                <select id="edit-category" required>
+                    <option value="">Оберіть категорію</option>
+                </select>
+                <select id="edit-store">
+                    <option value="">Оберіть магазин (необов'язково)</option>
+                </select>
+                <select id="edit-priority" required>
+                    <option value="">Оберіть пріоритет</option>
+                </select>
+                <input type="submit" value="Зберегти">
+                <button type="button" onclick="closeInput()">Скасувати</button>
+            </form>
+        </div>
+
+        <div id="manageCollections" style="display:none;">
+            <h3>Керувати колекціями для <span id="manage-item-title"></span></h3>
+            <input type="hidden" id="manage-item-id">
+            <form action="javascript:void(0);" onsubmit="addItemToCollection()">
+                <select id="manage-collection-select" required>
+                    <option value="">Оберіть колекцію</option>
+                </select>
+                <input type="submit" value="Додати до колекції">
+                <button type="button" onclick="closeManageCollections()">Скасувати</button>
+            </form>
+            <h4>Поточні колекції:</h4>
+            <ul id="current-collections-list"></ul>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Ціна</th>
+                    <th>Куплено</th>
+                    <th>Категорія</th>
+                    <th>Магазин</th>
+                    <th>Пріоритет</th>
+                    <th>Колекції</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody id="itemsList"></tbody>
+        </table>
+    </div>
+
+    <script src="js/items.js"></script>
+    <script>
+        loadDropdowns().then(() => getItems());
+    </script>
+</body>
+
+</html>
