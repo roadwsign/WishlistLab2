@@ -15,40 +15,36 @@ namespace WishlistLab2.Controllers
             _context = context;
         }
 
-        // GET: api/Categories
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Category>>> GetCategories()
         {
-            return await _context.Categories.ToListAsync(); // Повертає колекцію об'єктів з БД
+            return await _context.Categories.ToListAsync();
         }
 
-        // GET: api/Categories/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Category>> GetCategory(int id)
         {
-            var category = await _context.Categories.FindAsync(id); // Повертає об'єкт по переданому id
+            var category = await _context.Categories.FindAsync(id);
 
             if (category == null) return NotFound();
             return category;
         }
 
-        // POST: api/Categories
         [HttpPost]
         public async Task<ActionResult<Category>> PostCategory(Category category)
         {
-            _context.Categories.Add(category); // Отримує дані з тіла запиту і додає їх в базу даних
+            _context.Categories.Add(category);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction(nameof(GetCategory), new { id = category.Id }, category);
         }
 
-        // PUT: api/Categories/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutCategory(int id, Category category)
         {
             if (id != category.Id) return BadRequest();
 
-            _context.Entry(category).State = EntityState.Modified; // Отримує дані з запиту і змінює ними об'єкт в БД
+            _context.Entry(category).State = EntityState.Modified;
 
             try
             {
@@ -63,11 +59,10 @@ namespace WishlistLab2.Controllers
             return NoContent();
         }
 
-        // DELETE: api/Categories/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCategory(int id)
         {
-            var category = await _context.Categories.FindAsync(id); // Видаляє об'єкт з БД по ідентифікатору[cite: 1]
+            var category = await _context.Categories.FindAsync(id);
             if (category == null) return NotFound();
 
             _context.Categories.Remove(category);

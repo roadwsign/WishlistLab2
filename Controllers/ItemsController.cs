@@ -15,7 +15,6 @@ namespace WishlistLab2.Controllers
             _context = context;
         }
 
-        // GET: api/Items
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Item>>> GetItems()
         {
@@ -28,7 +27,6 @@ namespace WishlistLab2.Controllers
                 .ToListAsync();
         }
 
-        // GET: api/Items/5
         [HttpGet("{id}")]
         public async Task<ActionResult<Item>> GetItem(int id)
         {
@@ -44,7 +42,6 @@ namespace WishlistLab2.Controllers
             return item;
         }
 
-        // POST: api/Items
         [HttpPost]
         public async Task<ActionResult<Item>> PostItem(Item item)
         {
@@ -54,7 +51,6 @@ namespace WishlistLab2.Controllers
             return CreatedAtAction(nameof(GetItem), new { id = item.Id }, item);
         }
 
-        // PUT: api/Items/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutItem(int id, Item item)
         {
@@ -66,7 +62,6 @@ namespace WishlistLab2.Controllers
             return NoContent();
         }
 
-        // DELETE: api/Items/5
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteItem(int id)
         {
